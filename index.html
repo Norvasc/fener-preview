@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=917b035a-9147-4ee3-a43a-a7e6cc46e046
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D1527" />
+    <meta name="description" content="Fener: aynaları çevirip ışığı lambalara ulaştırdığın bulmaca (test sürümü)." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1527'/%3E%3Cpath d='M4 22h12l10-12' stroke='%23F5A524' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>Fener — 25 Bölüm Ön İzleme (Rol 2)</title>
+    <script type="module" crossorigin src="./assets/index-Da868Grb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DsqjwYRX.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Başlangıç -->
+      <section id="start" class="screen start" aria-labelledby="title">
+        <div class="start-inner">
+          <svg class="mark" viewBox="0 0 120 64" aria-hidden="true">
+            <path class="mark-beam" d="M10 50 H78 V16" />
+            <rect class="mark-mirror" x="67" y="47.5" width="22" height="5" rx="2.5" transform="rotate(-45 78 50)" />
+            <circle class="mark-lamp" cx="78" cy="12" r="7" />
+          </svg>
+          <h1 id="title" class="title">FENER</h1>
+          <p class="lead">Aynaları çevir, ışığı lambalara ulaştır.</p>
+          <button id="play" class="btn primary wide" type="button">Oyna</button>
+          <p id="resume" class="note" hidden></p>
+        </div>
+      </section>
+
+      <!-- Oyun -->
+      <section id="game" class="screen game" hidden aria-label="Oyun">
+        <header class="bar top">
+          <div id="lvl" class="lvl" aria-label="Bölüm numarası"><span class="lvl-k">Bölüm</span> <span id="lvl-n">1</span></div>
+          <div class="score">
+            <div id="stars" class="stars" role="img" aria-label="3 yıldız"></div>
+            <div id="moves" class="moves">0 hamle</div>
+          </div>
+          <button id="sound" class="btn icon" type="button" aria-label="Sesi kapat" aria-pressed="false"></button>
+        </header>
+        <div class="board-wrap">
+          <canvas id="board" aria-label="Oyun tahtası. Aynaya dokununca döner."></canvas>
+        </div>
+        <footer class="bar bottom">
+          <button id="undo" class="btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg>
+            <span>Geri al</span>
+          </button>
+          <button id="restart" class="btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" /></svg>
+            <span>Baştan başla</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Bölüm sonu -->
+      <div id="win" class="sheet-back" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="win-title">
+          <h2 id="win-title" class="sheet-title">Bölüm 1 tamam</h2>
+          <div id="win-stars" class="stars big" role="img" aria-label="3 yıldız"></div>
+          <p id="win-info" class="note">3 hamle · en az 3</p>
+          <button id="next" class="btn primary wide" type="button">Sonraki bölüm</button>
+        </div>
+      </div>
+
+      <!-- Hepsi bitti -->
+      <section id="done" class="screen start" hidden aria-labelledby="done-title">
+        <div class="start-inner">
+          <h2 id="done-title" class="title small">Hepsi bu kadar</h2>
+          <div id="done-stars" class="stars big" role="img"></div>
+          <p id="done-info" class="lead">25 bölümün hepsini bitirdin. Teşekkürler.</p>
+        </div>
+      </section>
+
+      <!-- Gizli test sonuçları -->
+      <div id="tests" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="tests-title">
+        <div class="overlay-inner">
+          <h2 id="tests-title" class="sheet-title">Test sonuçları</h2>
+          <div class="field-wrap">
+            <label for="tester" class="field-label">Testçi adı</label>
+            <input id="tester" class="field" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="tester-msg" />
+            <p id="tester-msg" class="field-msg" role="status"></p>
+          </div>
+          <p id="tests-sum" class="note"></p>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>Bölüm</th><th>Durum</th><th>Süre</th><th>Hamle</th><th>Geri al</th><th>Baştan</th><th>Dokunuş</th></tr>
+              </thead>
+              <tbody id="tests-body"></tbody>
+            </table>
+          </div>
+          <p id="copy-msg" class="note" role="status"></p>
+          <textarea id="tests-json" class="json" readonly hidden aria-label="Test verisi (JSON)"></textarea>
+          <div class="row">
+            <button id="copy" class="btn primary" type="button">Panoya kopyala</button>
+            <button id="tests-close" class="btn" type="button">Kapat</button>
+          </div>
+          <div class="danger-zone">
+            <button id="reset" class="btn ghost-danger" type="button">Verileri sıfırla</button>
+            <div id="reset-confirm" class="confirm" role="alertdialog" aria-labelledby="reset-q" hidden>
+              <p id="reset-q" class="note">Bu telefondaki test verisi ve ilerleme silinir, oyun 1. bölümden başlar. Geri alınamaz.</p>
+              <div class="row">
+                <button id="reset-no" class="btn" type="button">Vazgeç</button>
+                <button id="reset-yes" class="btn danger" type="button">Verileri sil</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+<div id="preview-bar" style="position:fixed;bottom:10px;right:10px;z-index:9999;background:rgba(16,26,47,0.94);border:1px solid #2b3c63;border-radius:10px;padding:6px 10px;display:flex;align-items:center;gap:8px;color:#e6edf7;font:12px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,0.45)">
+  <span style="opacity:.85">Rol 2 Önizleme:</span>
+  <select id="preview-lvl-select" aria-label="Bölüm seç" style="background:#0d1527;color:#f5a524;border:1px solid #334775;border-radius:6px;padding:4px 6px;font:12px system-ui,sans-serif">
+    <option value="0">#1 (Web · min 1)</option><option value="1">#2 (Web · min 2)</option><option value="2">#3 (Web · min 2)</option><option value="3">#4 (Web · min 2)</option><option value="4">#5 (Web · min 2)</option><option value="5">#6 (Web · min 3)</option><option value="6">#7 (Web · min 3)</option><option value="7">#8 (Web · min 3)</option><option value="8">#9 (Web · min 4)</option><option value="9">#10 (Web · min 4)</option><option value="10">#11 (Web · min 4)</option><option value="11">#12 (Web · min 5)</option><option value="12">#13 (Web · min 5)</option><option value="13">#14 (Web · min 6)</option><option value="14">#15 (Web · min 7)</option><option value="15">#16 ★ Yeni (min 7)</option><option value="16">#17 ★ Yeni (min 7)</option><option value="17">#18 ★ Yeni (min 8)</option><option value="18">#19 ★ Yeni (min 8)</option><option value="19">#20 ★ Yeni (min 8)</option><option value="20">#21 ★ Yeni (min 9)</option><option value="21">#22 ★ Yeni (min 9)</option><option value="22">#23 ★ Yeni (min 9)</option><option value="23">#24 ★ Yeni (min 10)</option><option value="24">#25 ★ Yeni (min 10)</option>
+  </select>
+</div>
+<script>
+  document.getElementById('preview-lvl-select').addEventListener('change', (ev) => {
+    const idx = Number(ev.target.value);
+    if (window.__fenerJump) window.__fenerJump(idx);
+  });
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="917b035a-9147-4ee3-a43a-a7e6cc46e046" data-app-host="app.netlify.com" data-account-tier="free"></script>
